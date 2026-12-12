@@ -23,20 +23,28 @@ export const NAV_LINKS = [
   { href: "/contact", label: "Contact / Book a Call" },
 ];
 
+export const SHOW_CRYPTO_LIVE_PULSE = false;
+
 export const PRODUCT_LINKS = [
   {
+    id: "construction",
     href: "/construction",
     label: "Construction Bid-to-Cash System",
     description: "End-to-end operations & billing automation for contractors",
     external: false,
   },
   {
+    id: "crypto-live-pulse",
     href: "https://cryptolivepulse.com",
     label: "CryptoLivePulse",
     description: "Real-time crypto market intelligence & AI voice alerts",
     external: true,
   },
 ];
+
+export function publicProductLinks() {
+  return PRODUCT_LINKS.filter((item) => item.id !== "crypto-live-pulse" || SHOW_CRYPTO_LIVE_PULSE);
+}
 
 export const btnPrimary =
   "inline-flex items-center justify-center rounded-md bg-amber px-6 py-3 text-sm font-semibold text-amber-ink transition hover:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber focus-visible:ring-offset-2";

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { btnPrimary, btnSecondaryOnDark, btnSecondaryOnLight } from "./lib/site";
+import { SHOW_CRYPTO_LIVE_PULSE, btnPrimary, btnSecondaryOnDark, btnSecondaryOnLight } from "./lib/site";
 
 const trustItems = [
   "Decades of Executive & Accounting Experience",
@@ -145,13 +145,26 @@ export default function Home() {
 
       <section className="border-y border-navy/10 bg-white px-6 py-16 sm:py-24">
         <div className="mx-auto max-w-5xl">
-          <h2 className="text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-            Two Products. Same Operator.
-          </h2>
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-muted">
-            Most owners start with a workflow audit around the tools they already have. If you run a trade company—or you want live crypto market intelligence—those packaged products are ready to explore.
-          </p>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {SHOW_CRYPTO_LIVE_PULSE ? (
+            <>
+              <h2 className="text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+                Two Products. Same Operator.
+              </h2>
+              <p className="mt-5 max-w-3xl text-lg leading-8 text-muted">
+                Most owners start with a workflow audit around the tools they already have. If you run a trade company—or you want live crypto market intelligence—those packaged products are ready to explore.
+              </p>
+            </>
+          ) : (
+            <>
+              <h2 className="text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+                A Packaged Product. Same Operator.
+              </h2>
+              <p className="mt-5 max-w-3xl text-lg leading-8 text-muted">
+                Most owners start with a workflow audit around the tools they already have. If you run a trade company, the Construction Bid-to-Cash system is ready to explore.
+              </p>
+            </>
+          )}
+          <div className={`mt-10 grid gap-6 ${SHOW_CRYPTO_LIVE_PULSE ? "md:grid-cols-2" : ""}`}>
             <article className="flex flex-col rounded-2xl border border-navy/10 bg-canvas p-8">
               <p className="text-xs font-semibold tracking-[0.18em] text-amber uppercase">
                 FOR CONTRACTORS
@@ -164,23 +177,25 @@ export default function Home() {
                 Explore Construction System →
               </Link>
             </article>
-            <article className="flex flex-col rounded-2xl border border-navy/10 bg-navy p-8 text-white">
-              <p className="text-xs font-semibold tracking-[0.18em] text-amber uppercase">
-                MARKET INTELLIGENCE
-              </p>
-              <h3 className="mt-3 text-2xl font-bold">CryptoLivePulse.com</h3>
-              <p className="mt-4 flex-1 leading-7 text-white/80">
-                Real-time crypto market intelligence and AI voice alerts—a TekTagma product for people who need the pulse without staring at a screen all day.
-              </p>
-              <a
-                href="https://cryptolivepulse.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${btnPrimary} mt-8`}
-              >
-                Visit CryptoLivePulse →
-              </a>
-            </article>
+            {SHOW_CRYPTO_LIVE_PULSE ? (
+              <article className="flex flex-col rounded-2xl border border-navy/10 bg-navy p-8 text-white">
+                <p className="text-xs font-semibold tracking-[0.18em] text-amber uppercase">
+                  MARKET INTELLIGENCE
+                </p>
+                <h3 className="mt-3 text-2xl font-bold">CryptoLivePulse.com</h3>
+                <p className="mt-4 flex-1 leading-7 text-white/80">
+                  Real-time crypto market intelligence and AI voice alerts—a TekTagma product for people who need the pulse without staring at a screen all day.
+                </p>
+                <a
+                  href="https://cryptolivepulse.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${btnPrimary} mt-8`}
+                >
+                  Visit CryptoLivePulse →
+                </a>
+              </article>
+            ) : null}
           </div>
         </div>
       </section>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import BrandLockup from "./BrandLockup";
-import { LEGAL_LINKS, NAV_LINKS, PRODUCT_LINKS, SITE } from "../lib/site";
+import { LEGAL_LINKS, NAV_LINKS, publicProductLinks, SITE } from "../lib/site";
 
 const FOOTER_NAV_LINKS = [
   ...NAV_LINKS.slice(0, 2),
@@ -39,7 +39,7 @@ export default function Footer() {
             Products
           </p>
           <ul className="space-y-3 text-sm text-white/80">
-            {PRODUCT_LINKS.map((item) => (
+            {publicProductLinks().map((item) => (
               <li key={item.href}>
                 {item.external ? (
                   <a

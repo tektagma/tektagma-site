@@ -11,6 +11,8 @@ The TekTagma marketing site includes the following pages:
 
 Careers has been removed. Navigation lives in `src/app/components/Navigation.js`.
 
+Set SHOW_CRYPTO_LIVE_PULSE = true to restore Crypto Live Pulse links.
+
 ## Security Updates
 
 - **January 2025**: Upgraded Next.js to 15.3.6 to address CVE-2025-66478 (RCE vulnerability in React Server Components protocol).

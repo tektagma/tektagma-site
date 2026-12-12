@@ -4,10 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import BrandLockup from "./BrandLockup";
-import { NAV_LINKS, PRODUCT_LINKS, btnPrimary } from "../lib/site";
+import { NAV_LINKS, publicProductLinks, btnPrimary } from "../lib/site";
 
 function ProductItems({ onNavigate, itemClassName, descriptionClassName }) {
-  return PRODUCT_LINKS.map((item) => {
+  return publicProductLinks().map((item) => {
     const shared = itemClassName;
     if (item.external) {
       return (
