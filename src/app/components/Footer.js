@@ -1,6 +1,6 @@
 import Link from "next/link";
 import BrandLockup from "./BrandLockup";
-import { NAV_LINKS, PRODUCT_LINKS, SITE } from "../lib/site";
+import { LEGAL_LINKS, NAV_LINKS, PRODUCT_LINKS, SITE } from "../lib/site";
 
 const FOOTER_NAV_LINKS = [
   ...NAV_LINKS.slice(0, 2),
@@ -71,8 +71,21 @@ export default function Footer() {
           </a>
         </div>
       </div>
-      <div className="border-t border-white/10 px-6 py-6 text-center text-xs text-white/55">
-        {SITE.copyright}
+      <div className="border-t border-white/10 px-6 py-6">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 text-xs text-white/55 sm:flex-row">
+          <p>{SITE.copyright}</p>
+          <nav aria-label="Legal" className="flex items-center gap-4">
+            {LEGAL_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="hover:text-white hover:underline underline-offset-4"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
       </div>
     </footer>
   );

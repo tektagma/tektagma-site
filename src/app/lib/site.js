@@ -8,7 +8,13 @@ export const SITE = {
   serviceArea:
     "Serving Small Businesses Nationwide | In-Person Workflow Audits Across the SF Bay Area (Within 1 Hour of Sunnyvale, CA)",
   copyright: "© 2026 TekTagma. All rights reserved.",
+  legalUpdated: "December 11, 2026",
 };
+
+export const LEGAL_LINKS = [
+  { href: "/privacy", label: "Privacy Policy" },
+  { href: "/terms", label: "Terms" },
+];
 
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
