@@ -7,6 +7,7 @@ const FOOTER_NAV_LINKS = [
   { href: "/construction", label: "Products" },
   ...NAV_LINKS.slice(2),
   ...LEGAL_LINKS,
+  { href: "/sms", label: "Text Message Sign-Up" },
 ];
 
 export default function Footer() {
